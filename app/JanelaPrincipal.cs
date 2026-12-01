@@ -9,7 +9,8 @@ public class JanelaPrincipal : Form
 
     readonly TextBox caixaJogo = new();
     readonly Label lSituacao = new(), lVersaoJogo = new(), lTraducao = new();
-    readonly Button bInstalar, bRestaurar, bConferir, bPenumbra, bProcurar;
+    readonly Button bInstalar, bRestaurar, bConferir, bPenumbra, bProcurar, bAtualizar;
+    Atualizador.Novidade novidade;
     readonly ProgressBar barra = new();
     readonly TextBox registro = new();
     Pacote pacote;
@@ -24,8 +25,11 @@ public class JanelaPrincipal : Form
         ClientSize = new Size(820, 690); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false; StartPosition = FormStartPosition.CenterScreen;
 
         var titulo = new Label { Text = "Tradução PT-BR", Font = new Font("Segoe UI Semibold", 22f), ForeColor = Destaque, AutoSize = true, Location = new Point(28, 20) };
-        var sub = new Label { Text = "FINAL FANTASY XIV em português, direto nos arquivos do jogo: não precisa de Dalamud nem de Penumbra.", ForeColor = Suave, AutoSize = false, Location = new Point(31, 64), Size = new Size(764, 24) };
+        var sub = new Label { Text = "FINAL FANTASY XIV em português, direto nos arquivos do jogo, sem Dalamud nem Penumbra.", ForeColor = Suave, AutoSize = false, Location = new Point(31, 64), Size = new Size(764, 24) };
         Controls.AddRange(new Control[] { titulo, sub });
+        bAtualizar = Botao("Atualizar", 552, 22, 240, 40, Destaque); bAtualizar.ForeColor = Fundo; bAtualizar.Font = new Font("Segoe UI Semibold", 10f);
+        bAtualizar.Visible = false; bAtualizar.Click += (_, _) => Atualizar_Programa();
+        Controls.Add(bAtualizar);
 
         var cJogo = NovoCartao(28, 100, 764, 78);
         cJogo.Controls.Add(new Label { Text = "Pasta do jogo", ForeColor = Suave, AutoSize = true, Location = new Point(16, 10) });
@@ -93,11 +97,46 @@ public class JanelaPrincipal : Form
         try
         {
             pacote = await Task.Run(() => Pacote.Carregar(arqPacote));
-            lTraducao.Text = $"Tradução: {pacote.Nome} {pacote.Versao}";
-            Escrever($"Tradução carregada: {pacote.Nome} {pacote.Versao} ({pacote.Textos:N0} textos).");
+            lTraducao.Text = $"Tradução: {pacote.Versao}" + (string.IsNullOrEmpty(pacote.Patch) ? "" : $" ({pacote.Patch})");
+            Escrever($"Tradução carregada: {pacote.Nome} {pacote.Versao}" + (string.IsNullOrEmpty(pacote.Patch) ? "" : $", feita para o {pacote.Patch}") + $" ({pacote.Textos:N0} textos).");
         }
         catch (Exception ex) { Escrever("Não consegui ler a tradução: " + ex.Message); }
         Habilitar(true);
+        ProcurarAtualizacao();
+    }
+
+    async void ProcurarAtualizacao()
+    {
+        try
+        {
+            novidade = await Atualizador.Procurar();
+            if (novidade == null) return;
+            bAtualizar.Text = $"Atualizar para {novidade.Versao}";
+            bAtualizar.Visible = true;
+            Escrever($"Versão nova disponível: {novidade.Titulo}. Clique em \"Atualizar\" (canto superior direito).");
+        }
+        catch { /* sem internet ou GitHub fora do ar: segue normalmente */ }
+    }
+
+    async void Atualizar_Programa()
+    {
+        if (novidade == null) return;
+        var r = MessageBox.Show(this, $"Baixar e instalar a versão {novidade.Versao}?\n\nDepois de atualizar, abra o programa e clique em \"Instalar tradução\" para aplicar a tradução nova.", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+        if (r != DialogResult.Yes) return;
+        Habilitar(false); bAtualizar.Enabled = false; barra.Value = 0; barra.Maximum = 100;
+        Escrever($"Baixando {novidade.NomeSetup}...");
+        try
+        {
+            var arq = await Atualizador.Baixar(novidade, new Progress<int>(p => barra.Value = Math.Min(100, p)));
+            Escrever("Download concluído. Abrindo o instalador...");
+            Atualizador.Executar(arq);
+            Close();
+        }
+        catch (Exception ex)
+        {
+            Escrever("Não consegui baixar a atualização: " + ex.Message + ". Baixe pelo site: " + Atualizador.PaginaReleases);
+            Habilitar(true); bAtualizar.Enabled = true;
+        }
     }
 
     static string ArqUltima => Path.Combine(Motor.PastaEstado, "ultima_pasta.txt");
@@ -126,7 +165,8 @@ public class JanelaPrincipal : Form
             case Situacao.Original: Pintar("Original: tradução não instalada", Texto); break;
             case Situacao.Instalado:
                 var e = m.Estado();
-                Pintar($"Instalada: {(string)e["traducao"]} {(string)e["traducao_versao"]} (em {(string)e["quando"]})", Verde); break;
+                int ingles = (int?)e["textos_em_ingles_por_mudanca_do_jogo"] ?? 0;
+                Pintar($"Instalada: versão {(string)e["traducao_versao"]} (em {(string)e["quando"]})" + (ingles > 0 ? $" · {ingles:N0} textos em inglês (o jogo mudou)" : ""), ingles > 0 ? Destaque : Verde); break;
             case Situacao.InstaladoAlterado: Pintar("Jogo atualizado com a tradução instalada: use \"Reparar\" no launcher", Vermelho); break;
             case Situacao.Desconhecido: Pintar("Alterados por outro programa: use \"Reparar\" no launcher", Vermelho); break;
             default: Pintar("Pasta do jogo não encontrada", Vermelho); break;

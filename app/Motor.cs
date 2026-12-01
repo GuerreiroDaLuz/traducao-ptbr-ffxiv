@@ -10,7 +10,7 @@ namespace TraducaoFFXIV;
 
 public class Pacote
 {
-    public string Nome = "", Versao = "", JogoRef = "", Descricao = "";
+    public string Nome = "", Versao = "", JogoRef = "", Descricao = "", Patch = "";
     public Dictionary<string, Dictionary<(uint, int), (string dig, string pt)>> Planilhas = new();
     public int Textos;
 
@@ -24,7 +24,8 @@ public class Pacote
         {
             Nome = r.GetProperty("nome").GetString(), Versao = r.GetProperty("versao").GetString(),
             JogoRef = r.TryGetProperty("jogo_ref", out var j) ? j.GetString() : "",
-            Descricao = r.TryGetProperty("descricao", out var de) ? de.GetString() : ""
+            Descricao = r.TryGetProperty("descricao", out var de) ? de.GetString() : "",
+            Patch = r.TryGetProperty("patch", out var pa) ? pa.GetString() : ""
         };
         foreach (var sh in r.GetProperty("planilhas").EnumerateObject())
         {

@@ -1,10 +1,12 @@
 """Gera o pacote de distribuição (traducao.pacote): só as traduções e a impressão digital do inglês de cada texto
 (SHA-256 do inglês + marcadores, 8 bytes). Nenhum texto ou arquivo original do jogo vai no pacote.
-Uso: python -I gerar_pacote.py <pasta_en> <pasta_pt> <saida> <nome> <versao>"""
+Uso: python -I gerar_pacote.py <pasta_en> <pasta_pt> <saida> <nome> <versao> ["Patch 7.58 hotfix 1"]
+Versão = patch do jogo em números (7.58 hotfix 1 -> 7.58.1); correções da tradução no mesmo patch: 7.58.1.1, 7.58.1.2..."""
 import gzip, hashlib, json, sys
 from pathlib import Path
 
 EN, PT, SAIDA, NOME, VERSAO = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4], sys.argv[5]
+PATCH = sys.argv[6] if len(sys.argv) > 6 else ""
 
 
 def digital(en, tags):
@@ -27,8 +29,8 @@ for pp in sorted(PT.glob("*.json")):
     if linhas:
         planilhas[pp.stem.replace("__", "/")] = linhas
         total += len(linhas)
-doc = {"formato": 1, "nome": NOME, "versao": VERSAO,
-       "descricao": "Tradução de FINAL FANTASY XIV para o português do Brasil (%s %s)." % (NOME, VERSAO), "planilhas": planilhas}
+doc = {"formato": 1, "nome": NOME, "versao": VERSAO, "patch": PATCH,
+       "descricao": "Tradução de FINAL FANTASY XIV para o português do Brasil (%s %s%s)." % (NOME, VERSAO, ", " + PATCH if PATCH else ""), "planilhas": planilhas}
 with gzip.open(SAIDA, "wt", encoding="utf-8", compresslevel=9) as f:
     json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
 print("planilhas: %d | textos: %d | sem inglês correspondente (ignorados): %d | arquivo: %.1f MB" % (len(planilhas), total, sem_en, SAIDA.stat().st_size / 1e6))

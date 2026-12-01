@@ -23,6 +23,12 @@ static class Program
             Application.Run(j);
             return 0;
         }
+        if (args[0] == "--testar-atualizacao")  // teste: procura e baixa (não executa) a versão nova
+        {
+            var n = Atualizador.Procurar().GetAwaiter().GetResult();
+            File.WriteAllText(args[1], n == null ? "sem versão nova" : $"{n.Versao} {n.UrlSetup} -> " + Atualizador.Baixar(n, null).GetAwaiter().GetResult());
+            return 0;
+        }
         string Arg(string nome) { int i = Array.IndexOf(args, nome); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
         var logArq = Arg("--log");
         void Log(string s) { if (logArq != null) File.AppendAllText(logArq, DateTime.Now.ToString("HH:mm:ss  ") + s + Environment.NewLine); }

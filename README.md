@@ -40,6 +40,13 @@ e **não precisa de Dalamud nem de Penumbra**. Serve inclusive nos dias de manut
 3. Feche o jogo, abra **Tradução PT-BR de FINAL FANTASY XIV** e clique em **Instalar tradução**.
 4. Espere a mensagem *Conferência: tudo certo* e abra o jogo.
 
+## Atualizações
+
+- Ao abrir, o programa verifica se há versão nova aqui no GitHub e mostra o botão **Atualizar**: ele baixa e instala a versão nova
+  sozinho. Depois é só clicar em **Instalar tradução**.
+- As versões seguem o patch do jogo para o qual a tradução foi feita: **7.58.1** = Patch 7.58 hotfix 1. Correções da tradução no mesmo
+  patch saem como 7.58.1.1, 7.58.1.2...
+
 ## Manutenções do jogo (importante)
 
 - **Antes** de cada manutenção ou atualização: abra o programa e clique em **Restaurar originais**.
