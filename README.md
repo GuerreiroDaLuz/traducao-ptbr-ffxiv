@@ -6,6 +6,31 @@ FINAL FANTASY XIV em **português do Brasil**: interface, itens, missões, diál
 O instalador grava a tradução direto nos arquivos do jogo, então ela funciona por qualquer launcher (oficial, Steam ou XIVLauncher)
 e **não precisa de Dalamud nem de Penumbra**. Serve inclusive nos dias de manutenção, quando o Dalamud ainda não foi liberado.
 
+<p align="center"><img src="imagens/tela-inicial.jpg" width="760" alt="tela inicial do jogo em português"></p>
+
+## Como fica no jogo
+
+<table>
+  <tr>
+    <td><img src="imagens/codice-infinito.jpg" alt="O Códice Infinito"></td>
+    <td><img src="imagens/diario-de-missoes.jpg" alt="Diário de missões"></td>
+  </tr>
+  <tr>
+    <td align="center">O Códice Infinito: personagens e história</td>
+    <td align="center">Diário de missões</td>
+  </tr>
+  <tr>
+    <td><img src="imagens/dever-e-missoes.jpg" alt="Dever e rastreador de missões"></td>
+    <td><img src="imagens/menu-personagem.jpg" alt="Menu do personagem"></td>
+  </tr>
+  <tr>
+    <td align="center">Deveres e rastreador de missões</td>
+    <td align="center">Menus da interface</td>
+  </tr>
+</table>
+
+## O instalador
+
 <p align="center"><img src="janela.png" width="640" alt="janela do instalador"></p>
 
 ## Download e instalação
