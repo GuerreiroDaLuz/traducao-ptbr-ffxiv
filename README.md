@@ -1,0 +1,53 @@
+<p align="center"><img src="icone.png" width="96" alt="ícone"></p>
+
+# Tradução PT-BR de FINAL FANTASY XIV
+
+FINAL FANTASY XIV em **português do Brasil**: interface, itens, missões, diálogos, ações e status.
+O instalador grava a tradução direto nos arquivos do jogo, então ela funciona por qualquer launcher (oficial, Steam ou XIVLauncher)
+e **não precisa de Dalamud nem de Penumbra**. Serve inclusive nos dias de manutenção, quando o Dalamud ainda não foi liberado.
+
+<p align="center"><img src="janela.png" width="640" alt="janela do instalador"></p>
+
+## Download e instalação
+
+1. Baixe o **`TraducaoFFXIV-Setup-<versão>.exe`** na página de [Releases](../../releases/latest).
+2. Rode o Setup (o Windows pede permissão de administrador, porque o jogo fica em "Arquivos de Programas").
+3. Feche o jogo, abra **Tradução PT-BR de FINAL FANTASY XIV** e clique em **Instalar tradução**.
+4. Espere a mensagem *Conferência: tudo certo* e abra o jogo.
+
+## Manutenções do jogo (importante)
+
+- **Antes** de cada manutenção ou atualização: abra o programa e clique em **Restaurar originais**.
+- **Depois** da manutenção: clique em **Instalar tradução** de novo.
+- Frases que a Square Enix mudar numa atualização ficam em inglês até sair uma versão nova da tradução; o resto continua traduzido.
+- Esqueceu de restaurar e o jogo atualizou por cima? Use **Reparar arquivos** no launcher e instale de novo.
+- Desinstalar o programa (Configurações > Aplicativos) também restaura os arquivos originais.
+
+## Como funciona
+
+- O pacote de tradução contém **somente o português** e uma impressão digital (hash) de cada frase original. Nenhum arquivo ou texto
+  do jogo é distribuído.
+- O programa lê os textos do **seu** jogo, aplica o português só onde a frase em inglês é exatamente a que foi traduzida e grava o resultado
+  num arquivo novo (`sqpack\ffxiv\0a0000.win32.dat1`), apontando os índices do jogo para ele. O arquivo de dados original não é alterado.
+- Uma cópia dos índices originais fica em `%LOCALAPPDATA%\TraducaoFFXIV`; **Restaurar originais** devolve os índices e apaga o arquivo novo.
+- Prefere o Penumbra? Com o jogo no estado original, use o link **Gerar pasta de mod** e adicione a pasta no Penumbra.
+
+## Sobre a tradução
+
+- 865 mil textos traduzidos do inglês, com glossário próprio revisado termo a termo para manter a coerência entre missões, itens e interface.
+- Nomes das expansões ficam em inglês; o jogador é tratado de forma neutra (sem marcar gênero).
+
+## Aviso
+
+Modificações do cliente violam os termos de serviço da Square Enix (o mesmo vale para Dalamud e Penumbra). **Use por sua conta e risco**,
+não comente o uso de mods dentro do jogo e evite mostrar a interface traduzida em transmissões públicas.
+
+FINAL FANTASY XIV é marca registrada da Square Enix Holdings Co., Ltd. Este é um projeto de fã, sem relação com a Square Enix.
+
+## Para desenvolvedores
+
+- `app/`: o programa (C#, .NET 8, Windows Forms), usando [Lumina](https://github.com/NotAdam/Lumina) para ler os arquivos do jogo.
+- `dados/traducao.pacote`: as traduções (gerado por `gerar_pacote.py`).
+- `.github/workflows/publicar.yml`: ao enviar uma tag `v*`, o GitHub compila o programa, gera o Setup e publica a release.
+- `setup.iss`: script do [Inno Setup](https://jrsoftware.org/isinfo.php) que gera o instalador.
+- Linha de comando: `TraducaoFFXIV.exe --instalar|--restaurar|--conferir [--jogo <pasta game>] [--log <arquivo>]`.

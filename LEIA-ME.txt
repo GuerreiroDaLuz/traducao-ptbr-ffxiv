@@ -1,0 +1,40 @@
+TRADUÇÃO PT-BR DE FINAL FANTASY XIV
+===================================
+
+O que é
+-------
+Um programa que coloca FINAL FANTASY XIV em português do Brasil direto nos arquivos do jogo.
+Funciona abrindo o jogo por qualquer launcher (oficial, Steam ou XIVLauncher) e NÃO precisa de Dalamud nem de Penumbra.
+
+Como usar
+---------
+1. Feche o jogo.
+2. Abra "Tradução PT-BR de FINAL FANTASY XIV" (atalho no Menu Iniciar ou na área de trabalho).
+3. Confira se a pasta do jogo foi encontrada (se não, clique em "Procurar...").
+4. Clique em "Instalar tradução" e espere a mensagem "Conferência: tudo certo".
+5. Abra o jogo.
+
+Manutenções do jogo (IMPORTANTE)
+--------------------------------
+- Antes de cada manutenção/atualização: abra o programa e clique em "Restaurar originais".
+- Depois da manutenção: clique em "Instalar tradução" de novo.
+- Frases que a Square Enix mudar numa atualização ficam em inglês até sair uma versão nova da tradução.
+- Se esquecer de restaurar e o jogo atualizar por cima: use "Reparar arquivos" no launcher do jogo e instale de novo.
+
+Como funciona
+-------------
+O programa lê os textos do SEU jogo, aplica a tradução só onde o texto em inglês é exatamente o que foi traduzido,
+e grava o resultado num arquivo novo (sqpack\ffxiv\0a0000.win32.dat1), apontando os índices do jogo para ele.
+O arquivo original de dados não é alterado, e uma cópia dos índices originais fica em %LOCALAPPDATA%\TraducaoFFXIV.
+"Restaurar originais" devolve os índices e apaga o arquivo novo. Desinstalar o programa também restaura os originais.
+
+Penumbra
+--------
+Quem preferir o Penumbra pode usar o link "Gerar pasta de mod" (com o jogo no estado original) e adicionar a pasta no Penumbra.
+
+Aviso
+-----
+Modificações do cliente violam os termos de serviço da Square Enix (o mesmo vale para Dalamud e Penumbra). Use por sua conta
+e risco, não comente o uso de mods no jogo e evite mostrar a interface traduzida em transmissões públicas.
+FINAL FANTASY XIV é marca registrada da Square Enix. Este projeto não tem relação com a Square Enix e não distribui arquivos do jogo:
+o pacote contém apenas as traduções.
