@@ -13,6 +13,8 @@ def digital(en, tags):
     return hashlib.sha256((en + "\0" + "\u0001".join(tags or [])).encode("utf-8")).hexdigest()[:16]
 
 
+# colunas técnicas (o jogo usa o valor como dado): ficam sempre com o original do jogo. Completion col 2 traduzida trava o jogo.
+PROTEGIDAS = {"Completion": {2}}
 planilhas, total, sem_en = {}, 0, 0
 for pp in sorted(PT.glob("*.json")):
     pe = EN / pp.name
@@ -22,6 +24,8 @@ for pp in sorted(PT.glob("*.json")):
     linhas = []
     for r in json.loads(pp.read_text(encoding="utf-8-sig")):
         e = en.get((r["row"], r["col"]))
+        if r["col"] in PROTEGIDAS.get(pp.stem.replace("__", "/"), ()):
+            continue
         if not e:
             sem_en += 1
             continue
