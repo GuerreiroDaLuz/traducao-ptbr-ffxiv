@@ -1,6 +1,6 @@
 ; Setup da Tradução PT-BR de FINAL FANTASY XIV (Inno Setup 6)
 #ifndef Versao
-  #define Versao "7.58.1.2"
+  #define Versao "7.58.1.3"
 #endif
 #define Nome "Tradução PT-BR de FINAL FANTASY XIV"
 
