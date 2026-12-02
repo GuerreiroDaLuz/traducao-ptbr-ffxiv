@@ -35,7 +35,8 @@ e **não precisa de Dalamud nem de Penumbra**. Serve inclusive nos dias de manut
 
 ## Download e instalação
 
-1. Baixe o **`TraducaoFFXIV-Setup-<versão>.exe`** na página de [Releases](../../releases/latest).
+1. Baixe o instalador: **[TraducaoFFXIV-Setup.exe](https://github.com/GuerreiroDaLuz/traducao-ptbr-ffxiv/releases/latest/download/TraducaoFFXIV-Setup.exe)**
+   (o link é fixo e sempre baixa a versão mais nova; as notas de cada versão ficam em [Releases](../../releases/latest)).
 2. Rode o Setup (o Windows pede permissão de administrador, porque o jogo fica em "Arquivos de Programas").
 3. Feche o jogo, abra **Tradução PT-BR de FINAL FANTASY XIV** e clique em **Instalar tradução**.
 4. Espere a mensagem *Conferência: tudo certo* e abra o jogo.

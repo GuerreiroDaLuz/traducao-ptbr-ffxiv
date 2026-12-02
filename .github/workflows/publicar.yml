@@ -41,6 +41,8 @@ jobs:
           if (-not $iscc) { choco install innosetup -y --no-progress; $iscc = Get-ChildItem 'C:\Program Files*\Inno Setup*\ISCC.exe' | Select-Object -First 1 }
           & $iscc.FullName /Q "/DVersao=${{ steps.v.outputs.versao }}" setup.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # cópia com nome fixo: o link .../releases/latest/download/TraducaoFFXIV-Setup.exe sempre baixa a versão mais nova
+          Copy-Item (Get-ChildItem saida\TraducaoFFXIV-Setup-*.exe | Select-Object -First 1).FullName saida\TraducaoFFXIV-Setup.exe
           Get-ChildItem saida
 
       - name: Publicar a release
