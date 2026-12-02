@@ -67,6 +67,7 @@ e **não precisa de Dalamud nem de Penumbra**. Serve inclusive nos dias de manut
 ## Sobre a tradução
 
 - 865 mil textos traduzidos do inglês, com glossário próprio revisado termo a termo para manter a coerência entre missões, itens e interface.
+- A partir da 7.58.1: glossário revisado (mais de 50 mil termos) aplicado em todo o jogo, verificação final de coerência e números no formato brasileiro.
 - Nomes das expansões ficam em inglês; o jogador é tratado de forma neutra (sem marcar gênero).
 
 ## Aviso
