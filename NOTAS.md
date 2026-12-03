@@ -1,4 +1,4 @@
-# Tradução PT-BR de FINAL FANTASY XIV — versão 7.58.1.5
+# Tradução PT-BR de FINAL FANTASY XIV — versão 7.58.1.6
 *Feita para o Patch 7.58 hotfix 1 do jogo.*
 
 ## O que é
@@ -14,12 +14,10 @@ diálogos, ações, status e conquistas, com mais de 865 mil textos traduzidos. 
 
 Funciona por qualquer launcher (oficial, Steam ou XIVLauncher) e **não precisa de Dalamud nem de Penumbra**.
 
-## O que mudou na 7.58.1.5
+## O que mudou na 7.58.1.6
 
-**Importante:** corrige o Oficial de Pessoal da sua Grande Companhia, que dizia que você era de outra Companhia e não deixava trocar itens. Também corrige outros nomes técnicos que o jogo usa internamente (scripts de NPCs e missões, nomes de servidores e avisos de missão), evitando comportamentos estranhos.
-
-- “Certos estados ou efeitos concedidos na missão “{0}{1}Quest{2}{3}QUEST_NAME{4}” devem ser dissipados antes de prosseguir com este dever.”: nome técnico da planilha Quest restaurado (o nome da missão não aparecia)
-- “Embarcar rumo a {0}?{1}{2}{3}※Membros do grupo que não concluíram a missão da história principal “{4}{5}Quest{6}{7}QUEST_NAME{8}” não podem embarcar nesta rota.{9}{10}”: nome técnico da planilha Quest restaurado (o nome da missão não aparecia)
+- “Hahaha. Bem feito, quem mandou proteger essa {0}coisa{1}? Com o estrago que o núcleo dela sofreu na luta contra a estrela do nosso espetáculo, ela já não tem muito tempo mesmo.”: Deixa claro que Sareel Ja fala de você (a estrela do espetáculo dele)
+- Missões de Sareel Ja (7.1 a 7.3): 316 falas revisadas
 
 ## A filosofia da tradução
 - **Tudo em português, localizado de verdade.** O texto deve soar como se tivesse sido escrito em português do Brasil
@@ -58,6 +56,7 @@ FINAL FANTASY XIV é marca registrada da Square Enix Holdings Co., Ltd.
 
 <details><summary>Versões anteriores</summary>
 
+- **7.58.1.5** (2026-12-02): corrige o Oficial de Pessoal da sua Grande Companhia, que dizia que você era de outra Companhia e não deixava trocar itens. Também corrige outros nomes técnicos que o jogo usa internamente (scripts de NPCs e missões, nomes de servidores e avisos de missão), evitando comportamentos estranhos.; “Certos estados ou efeitos concedidos na missão “{0}{1}Quest{2}{3}QUEST_NAME{4}” devem ser dissipados antes de prosseguir com este dever.”: nome técnico da planilha Quest restaurado (o nome da missão não aparecia); “Embarcar rumo a {0}?{1}{2}{3}※Membros do grupo que não concluíram a missão da história principal “{4}{5}Quest{6}{7}QUEST_NAME{8}” não podem embarcar nesta rota.{9}{10}”: nome técnico da planilha Quest restaurado (o nome da missão não aparecia)
 - **7.58.1.4** (2026-12-02): “Conjunto de equip.”: encurtado para caber na janela do personagem
 - **7.58.1.3** (2026-12-02): **Marche Sempre Rumo aos Céus** agora é **Ever March Heavensward** (6 falas ajustadas); “Ever March Heavensward”: nome da missão também em inglês
 - **7.58.1.2** (2026-12-02): Corrige o fechamento do jogo ao abrir Companheiro no menu do personagem; “Vel. de habilidades”: encurtado para caber na janela do personagem; “Potência mágica”: encurtado para caber na janela do personagem; “Potência de cura”: encurtado para caber na janela do personagem; A Realm Reborn, Heavensward, Stormblood, Shadowbringers, Endwalker, Dawntrail padronizado conforme o glossário (118 falas ajustadas); **Pires Dourado** agora é **Gold Saucer** (719 falas ajustadas); **espadachim armado** agora é **quebra-armas** (135 falas ajustadas); **Umbigo** agora é **Âmago** (101 falas ajustadas)
