@@ -1,4 +1,4 @@
-# Tradução PT-BR de FINAL FANTASY XIV — versão 7.58.1.8
+# Tradução PT-BR de FINAL FANTASY XIV — versão 7.58.1.9
 *Feita para o Patch 7.58 hotfix 1 do jogo.*
 
 ## O que é
@@ -14,9 +14,9 @@ diálogos, ações, status e conquistas, com mais de 865 mil textos traduzidos. 
 
 Funciona por qualquer launcher (oficial, Steam ou XIVLauncher) e **não precisa de Dalamud nem de Penumbra**.
 
-## O que mudou na 7.58.1.8
+## O que mudou na 7.58.1.9
 
-- Correção técnica: textos que o jogo usa para buscar dados (evita travamentos): 7 textos revisados
+- Correção de travamento ao abrir “Dever de alta dificuldade” no Buscador de Deveres (a linha com o tamanho do grupo fica em inglês por enquanto): 6 textos revisados
 
 ## A filosofia da tradução
 - **Tudo em português, localizado de verdade.** O texto deve soar como se tivesse sido escrito em português do Brasil
@@ -55,6 +55,7 @@ FINAL FANTASY XIV é marca registrada da Square Enix Holdings Co., Ltd.
 
 <details><summary>Versões anteriores</summary>
 
+- **7.58.1.8** (2026-12-05): Correção técnica: textos que o jogo usa para buscar dados (evita travamentos): 7 textos revisados
 - **7.58.1.7** (2026-12-03): “secretária da expedição”: nome da NPC no feminino (ela é mulher); NPCs mulheres agora têm nome e falas no feminino, conforme a personagem no jogo: 1.921 textos revisados; “anão preocupado da aldeia”: nome do NPC no masculino (ele é homem); “idoso simpático”: nome do NPC no masculino (ele é homem)
 - **7.58.1.6** (2026-12-02): “Hahaha. Bem feito, quem mandou proteger essa coisa? Com o estrago que o núcleo dela sofreu na luta contra a estrela do nosso espetáculo, ela já não tem muito tempo mesmo.”: Deixa claro que Sareel Ja fala de você (a estrela do espetáculo dele); Missões de Sareel Ja (7.1 a 7.3): 316 textos revisados
 - **7.58.1.5** (2026-12-02): corrige o Oficial de Pessoal da sua Grande Companhia, que dizia que você era de outra Companhia e não deixava trocar itens. Também corrige outros nomes técnicos que o jogo usa internamente (scripts de NPCs e missões, nomes de servidores e avisos de missão), evitando comportamentos estranhos.; “Certos estados ou efeitos concedidos na missão “QuestQUEST_NAME” devem ser dissipados antes de prosseguir com este dever.”: nome técnico da planilha Quest restaurado (o nome da missão não aparecia); “Embarcar rumo a ?※Membros do grupo que não concluíram a missão da história principal “QuestQUEST_NAME” não podem embarcar nesta rota.”: nome técnico da planilha Quest restaurado (o nome da missão não aparecia)
